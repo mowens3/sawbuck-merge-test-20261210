@@ -1,0 +1,14 @@
+# Written by sawbuck contract. Checks every pull request against the contract in promptwheel.config.json.
+name: Sawbuck
+on: pull_request
+permissions: { contents: read, pull-requests: write }
+# a new push to the pull request stops the check of the push before it
+concurrency: { group: "${{ github.workflow }}-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { fetch-depth: 0 }
+      - uses: promptwheel-ai/promptwheel@dda1d5422d850222694619f5ea207e3484ce6b83 # v0.8.25
+        with: { inconclusive: pass }

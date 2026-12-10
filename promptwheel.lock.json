@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "items": [
+    "module:src",
+    "scripthash:package.json:test:f90321a3f3beab5b",
+    "workflow:.github/workflows/ci.yml",
+    "workflow:.github/workflows/sawbuck.yml"
+  ]
+}
